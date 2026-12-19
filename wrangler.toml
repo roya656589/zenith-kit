@@ -1,0 +1,19 @@
+name = "zenithkit"
+main = "worker/contracts.mjs"
+compatibility_date = "2026-11-20"
+
+[assets]
+directory = "./public"
+
+[ai]
+binding = "AI"
+
+[[ratelimits]]
+name = "CONTRACT_DRAFT_LIMIT"
+namespace_id = "93648501"
+simple = { limit = 8, period = 60 }
+
+[[ratelimits]]
+name = "CONTRACT_DRAFT_SHARED_LIMIT"
+namespace_id = "93648502"
+simple = { limit = 45, period = 60 }

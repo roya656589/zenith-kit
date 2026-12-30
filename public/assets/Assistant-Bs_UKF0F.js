@@ -5,7 +5,8 @@ import { formatZthFee } from "./contract-fees-r2.js";
 import { CompilerVersionField, ContractHelpButton } from "./compiler-controls.js";
 import { deploymentValue, initializerFor, readAssistantDeployment } from "./assistant-deployment-plan.js";
 import { checkAbort, requestTimeout } from "./request-timeout.js";
-import * as deploymentTools from "./Deploy-ZK936486.js";
+import { guardContractDeployment, isSudokuGameCleared } from "../deploy-gate.js";
+import * as deploymentTools from "./Deploy-ZK936486.js?v=sudoku-gate-1";
 import {
   ah as Oa,
   aj as y,
@@ -20,8 +21,8 @@ import {
   ar as ei,
   as as oi,
   aJ as HelpDialog,
-} from "./index-ZK936486.js";
-import { C as ti, p as ui, b as si } from "./Deploy-ZK936486.js"; /**
+} from "./index-ZK936486.js?v=sudoku-gate-1";
+import { C as ti, p as ui, b as si } from "./Deploy-ZK936486.js?v=sudoku-gate-1"; /**
  * @license lucide-react v0.548.0 - ISC
  *
  * This source code is licensed under the ISC license.
@@ -913,6 +914,7 @@ function hn({ wallet: a, record: i, save: n }) {
     }
   }
   async function Qa() {
+    if (deploy && !guardContractDeployment()) return;
     if (!s || f || deployed || (!deploy && !verify) ||
         (deploy && (!ia || !a.isConnected || (useProxy && !initializer)))) return;
     return runDeployment(deploy ? "Checking the deployment…" : "Checking deployed bytecode…", async () => {
@@ -964,6 +966,7 @@ function hn({ wallet: a, record: i, save: n }) {
   }
   async function continueProxy() {
     if (!a.isConnected || !f?.implementation || f.transaction) return;
+    if (!guardContractDeployment()) return;
     return runDeployment("Checking the proxy deployment…", async () => {
       const { implementation, proxy } = f;
       const [{ submitAssistantContract, confirmAssistantContract }, artifact, match] = await Promise.all([
@@ -1492,7 +1495,9 @@ function hn({ wallet: a, record: i, save: n }) {
                       type: "button",
                       className: "btn primary",
                       "aria-label": deploy && !verify && !useProxy ? "Deploy to Zenith Testnet" : undefined,
-                      disabled: E || (deploy
+                      disabled: E ||
+                        (deploy && !isSudokuGameCleared()) ||
+                        (deploy
                         ? !ia || !a.isConnected || (useProxy && !initializer)
                         : !target.trim()),
                       onClick: Qa,

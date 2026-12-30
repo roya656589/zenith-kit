@@ -1,4 +1,4 @@
-import { aj as React, ak as jsx } from "./index-ZK936486.js";
+import { aj as React, ak as jsx } from "./index-ZK936486.js?v=sudoku-gate-1";
 
 const privateKeyPattern = /^(?:0x)?[\da-f]{64}$/i;
 const privateKeyWarning = "This looks like a private key, paste your Solidity source instead";

@@ -3,7 +3,7 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "./index-ZK936486.js",
+      "./index-ZK936486.js?v=sudoku-gate-1",
       "./index-CERNRboz.css",
       "./Assistant-Bs_UKF0F.js",
       "./_esm-DK87UKUj.js",
@@ -51,7 +51,7 @@ import {
   aq as Zt,
   ap as _t,
   aL as Mt,
-} from "./index-ZK936486.js";
+} from "./index-ZK936486.js?v=sudoku-gate-1";
 import { SoliditySourceInput } from "./solidity-source-input.js";
 import { abortReason, checkAbort, requestTimeout } from "./request-timeout.js";
 import { compilationSource, compileSolidity, sourceLimits as K } from "./solidity-compile.js";
@@ -62,6 +62,7 @@ import { CompilerVersionField, ContractHelpButton } from "./compiler-controls.js
 import { getCompilerBuild } from "./compiler-versions.js";
 import { deploymentFees, feePaid, formatZthFee, submitWithDeploymentFees } from "./contract-fees-r2.js";
 import { compareRuntimeBytecode, metadataTail, savedVerificationRecord } from "./contract-bytecode.js";
+import { guardContractDeployment, isSudokuGameCleared } from "../deploy-gate.js";
 /**
  * @license lucide-react v0.548.0 - ISC
  *
@@ -436,6 +437,10 @@ function hs(t, r, n) {
   return At({ abi: s, functionName: r, args: n });
 }
 async function Qe(t, r, n, s, o, i = 0n) {
+  if (!isSudokuGameCleared())
+    throw new Error(
+      "Contract deployment is locked until you finish a full Sudoku game.",
+    );
   var y;
   const a =
       ((y = r.abi.find((u) => u.type === "constructor")) == null
@@ -1228,6 +1233,7 @@ function zs({ record: t }) {
   async function vt(c) {
     if ((c.preventDefault(), se.current || (s === "custom" && (!_ || g))))
       return;
+    if ($ && !guardContractDeployment()) return;
     ((se.current = !0), Q("Checking deployment"), q(null), pe(null));
     let f;
     try {
@@ -1417,6 +1423,22 @@ The implementation address was saved, the proxy did not finalize`
             children:
               "Use a ready contract, compile your own Solidity, or draft a contract from a description",
           }),
+          !isSudokuGameCleared() &&
+            e.jsxs("div", {
+              className: "mt-3",
+              children: [
+                e.jsx(M, {
+                  mode: "error",
+                  children:
+                    "Contract deployment stays locked until you finish a full Sudoku game. Play a full round on the Sudoku page first, then come back here.",
+                }),
+                e.jsx("a", {
+                  href: "#/",
+                  className: "btn ghost mt-3",
+                  children: "Go to the Sudoku page",
+                }),
+              ],
+            }),
           e.jsxs("div", {
             className: "hero-actions",
             children: [
@@ -1832,6 +1854,7 @@ The implementation address was saved, the proxy did not finalize`
                             : void 0,
                         disabled:
                           !!k ||
+                          ($ && !isSudokuGameCleared()) ||
                           (s === "custom" && (!_ || g)) ||
                           (!$ && !X) ||
                           ($ && !n.address),

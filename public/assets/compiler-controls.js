@@ -1,4 +1,4 @@
-import { ak as jsx } from "./index-ZK936486.js";
+import { ak as jsx } from "./index-ZK936486.js?v=sudoku-gate-1";
 import { compilerBuilds } from "./compiler-versions.js";
 
 export function CompilerVersionField({ value, change, disabled, hint }) {

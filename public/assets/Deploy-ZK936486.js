@@ -3,7 +3,7 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "./index-ZK936486.js?v=sudoku-gate-1",
+      "./index-ZK936486.js?v=sudoku-gate-2",
       "./index-CERNRboz.css",
       "./Assistant-Bs_UKF0F.js",
       "./_esm-DK87UKUj.js",
@@ -51,7 +51,7 @@ import {
   aq as Zt,
   ap as _t,
   aL as Mt,
-} from "./index-ZK936486.js?v=sudoku-gate-1";
+} from "./index-ZK936486.js?v=sudoku-gate-2";
 import { SoliditySourceInput } from "./solidity-source-input.js";
 import { abortReason, checkAbort, requestTimeout } from "./request-timeout.js";
 import { compilationSource, compileSolidity, sourceLimits as K } from "./solidity-compile.js";
@@ -62,7 +62,7 @@ import { CompilerVersionField, ContractHelpButton } from "./compiler-controls.js
 import { getCompilerBuild } from "./compiler-versions.js";
 import { deploymentFees, feePaid, formatZthFee, submitWithDeploymentFees } from "./contract-fees-r2.js";
 import { compareRuntimeBytecode, metadataTail, savedVerificationRecord } from "./contract-bytecode.js";
-import { guardContractDeployment, isSudokuGameCleared } from "../deploy-gate.js";
+import { consumeSudokuGameClearance, guardContractDeployment, isSudokuGameCleared } from "../deploy-gate.js";
 /**
  * @license lucide-react v0.548.0 - ISC
  *
@@ -439,7 +439,7 @@ function hs(t, r, n) {
 async function Qe(t, r, n, s, o, i = 0n) {
   if (!isSudokuGameCleared())
     throw new Error(
-      "Contract deployment is locked until you finish a full Sudoku game.",
+      "Contract deployment is locked until you finish a full Sudoku game",
     );
   var y;
   const a =
@@ -1318,6 +1318,7 @@ function zs({ record: t }) {
           const Et = await fs(ve);
           ((f = { ...f, parts: [...f.parts, Et] }), re(f));
         }
+        consumeSudokuGameClearance();
         q([
           "success",
           "Deployment finalized, copy your contract address below",
@@ -1430,7 +1431,7 @@ The implementation address was saved, the proxy did not finalize`
                 e.jsx(M, {
                   mode: "error",
                   children:
-                    "Contract deployment stays locked until you finish a full Sudoku game. Play a full round on the Sudoku page first, then come back here.",
+                    "Contract deployment stays locked until you finish a full Sudoku game, so play a full round on the Sudoku page first and then come back here",
                 }),
                 e.jsx("a", {
                   href: "#/",

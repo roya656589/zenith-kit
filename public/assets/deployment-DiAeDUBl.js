@@ -1,4 +1,4 @@
-import { a as C, b as c, p as E, e as T } from "./index-ZK936486.js?v=sudoku-gate-1";
+import { a as C, b as c, p as E, e as T } from "./index-ZK936486.js?v=sudoku-gate-2";
 import { g as u, B as v, C as A } from "./provider-browser-LBmMibJ8.js";
 import { deploymentFees, feePaid, submitWithDeploymentFees } from "./contract-fees-r2.js";
 async function D(a, t, o, r, n, expectedAccount) {

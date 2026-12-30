@@ -1,13 +1,21 @@
 const CLEARED_KEY = "zenith-sudoku-cleared";
 const NOTICE_ID = "sudoku-gate-notice";
 const NOTICE_TEXT =
-  "Contract deployment is locked until you finish a full Sudoku game. We brought you to the Sudoku page, so play a full round and then come back here.";
+  "Contract deployment is locked until you finish a full Sudoku game, so play a full round on the Sudoku page and then come back here";
 
 export function isSudokuGameCleared() {
   try {
     return localStorage.getItem(CLEARED_KEY) === "done";
   } catch {
     return false;
+  }
+}
+
+export function consumeSudokuGameClearance() {
+  try {
+    localStorage.removeItem(CLEARED_KEY);
+  } catch {
+    return;
   }
 }
 

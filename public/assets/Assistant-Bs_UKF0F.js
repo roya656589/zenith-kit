@@ -5,8 +5,8 @@ import { formatZthFee } from "./contract-fees-r2.js";
 import { CompilerVersionField, ContractHelpButton } from "./compiler-controls.js";
 import { deploymentValue, initializerFor, readAssistantDeployment } from "./assistant-deployment-plan.js";
 import { checkAbort, requestTimeout } from "./request-timeout.js";
-import { guardContractDeployment, isSudokuGameCleared } from "../deploy-gate.js";
-import * as deploymentTools from "./Deploy-ZK936486.js?v=sudoku-gate-1";
+import { consumeSudokuGameClearance, guardContractDeployment, isSudokuGameCleared } from "../deploy-gate.js";
+import * as deploymentTools from "./Deploy-ZK936486.js?v=sudoku-gate-2";
 import {
   ah as Oa,
   aj as y,
@@ -21,8 +21,8 @@ import {
   ar as ei,
   as as oi,
   aJ as HelpDialog,
-} from "./index-ZK936486.js?v=sudoku-gate-1";
-import { C as ti, p as ui, b as si } from "./Deploy-ZK936486.js?v=sudoku-gate-1"; /**
+} from "./index-ZK936486.js?v=sudoku-gate-2";
+import { C as ti, p as ui, b as si } from "./Deploy-ZK936486.js?v=sudoku-gate-2"; /**
  * @license lucide-react v0.548.0 - ISC
  *
  * This source code is licensed under the ISC license.
@@ -908,6 +908,7 @@ function hn({ wallet: a, record: i, save: n }) {
     }
     saveResult(result);
     savePending(null);
+    if (!result.proxyIncomplete) consumeSudokuGameClearance();
     if (pending.verify) {
       w("Checking deployed bytecode…");
       await checkResult(result);
